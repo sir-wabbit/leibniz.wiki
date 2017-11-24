@@ -147,5 +147,5 @@ def axiom1[F[_]]: ¬[¬[Constant[F] ⋁ Injective[F]]]
 def axiom2[F[_]]: ¬[¬[Constant[F] ⋁ Invariant[F] ⋁ StrictlyCovariant[F] ⋁ StrictlyContravariant[F]]]
 
 def axiom3[A, B](ev: ¬[¬[A ~ B]]): A ~ B
-def axiom4[A, B](ev: ¬[¬[A < B]]): A < B
+def axiom4[A, B](ev: ¬[¬[A ≤ B]]): A ≤ B
 ```
