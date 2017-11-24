@@ -107,3 +107,38 @@ We will call this result Lemma S. It can be declared in Scala as:
 ```scala
 def lemmaS[F[_], A, B, X, Y](ab: (A === B) => Void, p: A <~< B, q: F[A] <~< F[B], r: X <~< Y): F[X] <~< F[Y]
 ```
+
+### Putting it all together
+```scala
+trait Is[A, B] { def subst[F[_]](fa: F[A]): F[B] }
+trait As[A, B] { def subst[F[+_]](fa: F[A]): F[B] }
+type Void <: Nothing
+type ¬[A] = A => Void
+
+type ~[ A,  B] = Is[A, B]
+type ≤[-A, +B] = As[A, B]
+type <[-A, +B] = (¬[A ~ B], A ≤ B) 
+type ≸[ A,  B] = (¬[A ≤ B], ¬[B ≤ A])
+
+trait Constant[F[_]] { 
+	def apply[A, B]: F[A] ~ F[B]
+}
+trait Injective[F[_]] { 
+	def apply[A, B](ev: F[A] ~ F[B]): A ~ B
+}
+trait Invariant[F[_]] {
+	def apply[A, B]: F[A] ≸ F[B]
+}
+trait Covariant[F[_]] { 
+	def apply[A, B](ev: A ≤ B): F[A] ≤ F[B]
+}
+trait Contravariant[F[_]] {
+	def apply[A, B](ev: A ≤ B): F[B] ≤ F[A]
+}
+trait StrictlyCovariant[F[_]] { 
+	def apply[A, B](ev: A < B): F[A] < F[B]
+}
+trait StrictlyContravariant[F[_]] {
+	def apply[A, B](ev: A < B): F[B] < F[A]
+}
+```
