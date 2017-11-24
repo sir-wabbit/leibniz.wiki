@@ -111,13 +111,14 @@ def lemmaS[F[_], A, B, X, Y](ab: (A === B) => Void, p: A <~< B, q: F[A] <~< F[B]
 ### Putting it all together
 ```scala
 trait Is[A, B] { def subst[F[_]](fa: F[A]): F[B] }
-trait As[A, B] { def subst[F[+_]](fa: F[A]): F[B] }
+trait As[-A, +B] { def subst[F[+_]](fa: F[A]): F[B] }
 type Void <: Nothing
-type ¬[A] = A => Void
+type ¬[-A] = A => Void
+type ⋁[+A, +B] = Either[A, B]
 
 type ~[ A,  B] = Is[A, B]
 type ≤[-A, +B] = As[A, B]
-type <[-A, +B] = (¬[A ~ B], A ≤ B) 
+type <[ A,  B] = (¬[A ~ B], A ≤ B)
 type ≸[ A,  B] = (¬[A ≤ B], ¬[B ≤ A])
 
 trait Constant[F[_]] { 
@@ -141,4 +142,10 @@ trait StrictlyCovariant[F[_]] {
 trait StrictlyContravariant[F[_]] {
 	def apply[A, B](ev: A < B): F[B] < F[A]
 }
+
+def axiom1[F[_]]: ¬[¬[Constant[F] ⋁ Injective[F]]]
+def axiom2[F[_]]: ¬[¬[Constant[F] ⋁ Invariant[F] ⋁ StrictlyCovariant[F] ⋁ StrictlyContravariant[F]]]
+
+def axiom3[A, B](ev: ¬[¬[A ~ B]]): A ~ B
+def axiom4[A, B](ev: ¬[¬[A < B]]): A < B
 ```
