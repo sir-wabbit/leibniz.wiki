@@ -9,13 +9,22 @@ Let's define:
   * `a ≤ b` - subtyping relation
   * `a ≸ b` - incomparable types
 
-They satisfy a number of poset axioms:
+They satisfy a number of poset axioms & consequences of those axioms:
 
  * `  a ≤ b ⟺ a < b ⋁  a ~ b`
  * `  a < b ⟺ a ≤ b ⋀ ¬(a ~ b)`
  * `¬(a ≤ b) ⟺ a ≸ b ⋁ b < a`
  * `¬(a ~ b) ⟺ a ≸ b ⋁ b < a ⋁ a < b`
  * ...
+
+```
+a ≸ b
+⟺ ¬(a ~ b) ⋀ ¬(a < b) ⋀ ¬(b < a)
+⟺ ¬(a ~ b ⋁ a < b ⋁ b < a)
+⟺ ¬(a ≤ b ⋁ b ≤ a)
+⟺ ¬(a ≤ b) ⋀ ¬(b ≤ a)
+```
+
 
 ### Type functions
 
